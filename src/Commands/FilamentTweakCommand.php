@@ -1,12 +1,12 @@
 <?php
 
-namespace VendorName\Skeleton\Commands;
+namespace Walid1508\FilamentTweak\Commands;
 
 use Illuminate\Console\Command;
 
-class SkeletonCommand extends Command
+class FilamentTweakCommand extends Command
 {
-    public $signature = 'skeleton';
+    public $signature = 'filament-tweak';
 
     public $description = 'My command';
 

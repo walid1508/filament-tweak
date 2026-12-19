@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorName\Skeleton\Database\Factories;
+namespace Walid1508\FilamentTweak\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 
