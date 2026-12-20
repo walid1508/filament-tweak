@@ -1,0 +1,33 @@
+name: Feature Request
+description: Suggest a new customization option or improvement for Filament Tweak
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have an idea to make Filament Tweak even better? Tell us about it below!
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem or use case does this solve?
+      description: Describe what you are trying to achieve in your Filament panel.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution / API
+      description: Describe how you would like this to work (UI or fluent PHP API).
+      placeholder: |
+        FilamentTweakPlugin::make()
+            ->...
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Add mockups, references, or screenshots if relevant.
+    validations:
+      required: false

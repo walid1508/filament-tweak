@@ -1,6 +1,6 @@
 {
     "name": "walid1508/filament-tweak",
-    "description": "Live UI & layout customizer for Filament v5",
+    "description": "Live UI & layout customizer for Filament v5 — presets, OKLCH accent & gray palettes, fonts, sidebar & topbar variants, density, radius, layout modes, RTL, and optional database persistence.",
     "keywords": [
         "walid1508",
         "laravel",
@@ -41,8 +41,7 @@
     },
     "autoload": {
         "psr-4": {
-            "Walid1508\\FilamentTweak\\": "src/",
-            "Walid1508\\FilamentTweak\\Database\\Factories\\": "database/factories/"
+            "Walid1508\\FilamentTweak\\": "src/"
         }
     },
     "autoload-dev": {
@@ -55,7 +54,7 @@
         "analyse": "phpstan analyse",
         "lint": "pint",
         "refactor": "rector",
-        "test": "pest",
+        "test": "pest --no-coverage",
         "test:lint": "pint --test",
         "test:refactor": "rector --dry-run"
     },
@@ -63,10 +62,7 @@
         "laravel": {
             "providers": [
                 "Walid1508\\FilamentTweak\\FilamentTweakServiceProvider"
-            ],
-            "aliases": {
-                "FilamentTweak": "Walid1508\\FilamentTweak\\Facades\\FilamentTweak"
-            }
+            ]
         }
     },
     "config": {
@@ -77,6 +73,6 @@
             "phpstan/extension-installer": true
         }
     },
-    "minimum-stability": "dev",
+    "minimum-stability": "stable",
     "prefer-stable": true
 }

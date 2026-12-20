@@ -13,27 +13,18 @@ use Filament\Schemas\SchemasServiceProvider;
 use Filament\Support\SupportServiceProvider;
 use Filament\Tables\TablesServiceProvider;
 use Filament\Widgets\WidgetsServiceProvider;
-use Illuminate\Database\Eloquent\Factories\Factory;
-use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Schema;
 use Livewire\LivewireServiceProvider;
-use Orchestra\Testbench\Concerns\WithWorkbench;
+use Orchestra\Testbench\Concerns\WithLaravelMigrations;
 use Orchestra\Testbench\TestCase as Orchestra;
 use RyanChandler\BladeCaptureDirective\BladeCaptureDirectiveServiceProvider;
 use Walid1508\FilamentTweak\FilamentTweakServiceProvider;
 
 class TestCase extends Orchestra
 {
-    use LazilyRefreshDatabase;
-    use WithWorkbench;
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-
-        Factory::guessFactoryNamesUsing(
-            fn (string $modelName) => 'Walid1508\\FilamentTweak\\Database\\Factories\\' . class_basename($modelName) . 'Factory'
-        );
-    }
+    use RefreshDatabase;
+    use WithLaravelMigrations;
 
     protected function getPackageProviders($app)
     {
@@ -62,10 +53,17 @@ class TestCase extends Orchestra
     public function getEnvironmentSetUp($app): void
     {
         $app['config']->set('database.default', 'testing');
+        $app['config']->set('app.key', 'base64:' . base64_encode(str_repeat('a', 32)));
+        $app['config']->set('auth.providers.users.model', Fixtures\User::class);
     }
 
-    protected function defineDatabaseMigrations(): void
+    protected function defineDatabaseMigrations(): void {}
+
+    protected function defineDatabaseMigrationsAfterDatabaseRefreshed(): void
     {
-        $this->loadMigrationsFrom(__DIR__ . '/../database/migrations');
+        if (! Schema::hasTable('filament_tweak_preferences')) {
+            $migration = include __DIR__ . '/../database/migrations/create_filament_tweak_preferences_table.php.stub';
+            $migration->up();
+        }
     }
 }

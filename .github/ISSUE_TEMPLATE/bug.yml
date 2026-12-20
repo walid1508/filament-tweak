@@ -1,57 +1,78 @@
 name: Bug Report
-description: Report an Issue or Bug with the Package
+description: Report a bug or visual issue in Filament Tweak
 title: "[Bug]: "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        We're sorry to hear you have a problem. Can you help us solve it by providing the following details.
+        Thanks for reporting a bug! Please share the details below so we can reproduce and fix it quickly.
   - type: textarea
     id: what-happened
     attributes:
       label: What happened?
-      description: What did you expect to happen?
-      placeholder: I cannot currently do X thing because when I do, it breaks X thing.
+      description: Describe the bug and what you expected to happen instead.
+      placeholder: When I switch to floating topbar and compact layout, ...
     validations:
       required: true
   - type: textarea
     id: how-to-reproduce
     attributes:
-      label: How to reproduce the bug
-      description: How did this occur, please add any config values used and provide a set of reliable steps if possible.
-      placeholder: When I do X I see Y.
+      label: How to reproduce
+      description: Include your FilamentTweakPlugin configuration and step-by-step instructions.
+      placeholder: |
+        FilamentTweakPlugin::make()
+            ->persistInDatabase()
     validations:
       required: true
   - type: input
     id: package-version
     attributes:
       label: Package Version
-      description: What version of our Package are you running? Please be as specific as possible
-      placeholder: 2.0.0
+      description: Version of walid1508/filament-tweak you are running.
+      placeholder: 1.0.0
     validations:
       required: true
   - type: input
-    id: php-version
+    id: filament-version
     attributes:
-      label: PHP Version
-      description: What version of PHP are you running? Please be as specific as possible
-      placeholder: 8.2.0
+      label: Filament Version
+      description: Version of filament/filament you are running.
+      placeholder: 5.0.0
     validations:
       required: true
   - type: input
     id: laravel-version
     attributes:
       label: Laravel Version
-      description: What version of Laravel are you running? Please be as specific as possible
-      placeholder: 9.0.0
+      description: Version of laravel/framework you are running.
+      placeholder: 12.0.0
+    validations:
+      required: true
+  - type: input
+    id: php-version
+    attributes:
+      label: PHP Version
+      description: Version of PHP you are running.
+      placeholder: 8.4.0
     validations:
       required: true
   - type: dropdown
+    id: browsers
+    attributes:
+      label: Browser(s)
+      description: Which browser(s) does this happen in?
+      multiple: true
+      options:
+        - Chrome / Chromium
+        - Firefox
+        - Safari
+        - Edge
+  - type: dropdown
     id: operating-systems
     attributes:
-      label: Which operating systems does with happen with?
-      description: You may select more than one.
+      label: Operating System(s)
+      description: Which operating system(s) does this happen on?
       multiple: true
       options:
         - macOS
@@ -60,7 +81,7 @@ body:
   - type: textarea
     id: notes
     attributes:
-      label: Notes
-      description: Use this field to provide any other notes that you feel might be relevant to the issue.
+      label: Screenshots / Additional Context
+      description: Add screenshots, console errors, or any extra context that might help.
     validations:
       required: false

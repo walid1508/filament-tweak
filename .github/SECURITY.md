@@ -1,3 +1,11 @@
 # Security Policy
 
-If you discover any security related issues, please email 103005189+walid1508@users.noreply.github.com instead of using the issue tracker.
+## Reporting a Vulnerability
+
+If you discover a security vulnerability in **Filament Tweak**, please do **not** open a public issue.
+
+Instead, report it privately using GitHub Security Advisories:
+
+https://github.com/walid1508/filament-tweak/security/advisories/new
+
+We will review your report promptly and coordinate a fix before any public disclosure.
