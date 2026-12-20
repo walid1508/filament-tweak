@@ -2,6 +2,16 @@
 
 All notable changes to `filament-tweak` will be documented in this file.
 
+## v1.0.1 - 2026-12-20
+
+### Fixed
+
+- Support earlier Filament `5.0.x` releases by falling back to `Panel::hasDarkModeForced()` when `Panel::isDarkModeForced()` is unavailable.
+- Resolve the database persistence endpoint via `$panel->generateRouteName(...)` with `Route::has()` and authentication checks so multi-domain panels and unauthenticated pages (such as login pages) never fail.
+- Guard `drawer.blade.php` against `undefined` `KeyboardEvent.key` (browser autofill), non-Element tooltip targets, and restricted `localStorage` access.
+
+**Full Changelog**: https://github.com/walid1508/filament-tweak/compare/v1.0.0...v1.0.1
+
 ## v1.0.0 — Initial Release - 2026-12-20
 
 First stable release of **Filament Tweak**, a live UI and layout customizer drawer for **Filament v5**.
@@ -43,6 +53,7 @@ First stable release of **Filament Tweak**, a live UI and layout customizer draw
 ```bash
 composer require walid1508/filament-tweak
 
+
 ```
 Register the plugin in your Filament `PanelProvider`:
 
@@ -54,6 +65,7 @@ public function panel(Panel $panel): Panel
     return $panel
         ->plugin(FilamentTweakPlugin::make());
 }
+
 
 ```
 ### Requirements
