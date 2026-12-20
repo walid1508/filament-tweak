@@ -1,7 +1,5 @@
 # Filament Tweak
 
-# Filament Tweak
-
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/walid1508/filament-tweak.svg?style=flat-square)](https://packagist.org/packages/walid1508/filament-tweak)
 [![GitHub Tests Action Status](https://img.shields.io/github/actions/workflow/status/walid1508/filament-tweak/tests.yml?branch=5.x&label=tests&style=flat-square)](https://github.com/walid1508/filament-tweak/actions/workflows/tests.yml)
 [![PHPStan](https://img.shields.io/github/actions/workflow/status/walid1508/filament-tweak/phpstan.yml?branch=5.x&label=phpstan&style=flat-square)](https://github.com/walid1508/filament-tweak/actions/workflows/phpstan.yml)
