@@ -29,14 +29,22 @@ function registerPanelWithRoutes(Panel $panel): void
     Filament::registerPanel($panel);
     Filament::setCurrentPanel($panel);
 
-    Route::name("filament.{$panel->getId()}.")
-        ->prefix($panel->getPath())
-        ->middleware($panel->getAuthMiddleware())
-        ->group(function () use ($panel): void {
-            foreach ($panel->getAuthenticatedRoutes() as $routes) {
-                $routes($panel);
-            }
-        });
+    $domains = $panel->getDomains();
+    $hasMultipleDomains = count($domains) > 1;
+
+    foreach (empty($domains) ? [null] : $domains as $domain) {
+        $namePrefix = "filament.{$panel->getId()}." . ($hasMultipleDomains ? "{$domain}." : '');
+
+        Route::name($namePrefix)
+            ->domain($domain)
+            ->prefix($panel->getPath())
+            ->middleware($panel->getAuthMiddleware())
+            ->group(function () use ($panel): void {
+                foreach ($panel->getAuthenticatedRoutes() as $routes) {
+                    $routes($panel);
+                }
+            });
+    }
 
     app('router')->getRoutes()->refreshNameLookups();
     app('router')->getRoutes()->refreshActionLookups();
@@ -571,4 +579,35 @@ it('rejects non-default values for disabled sections in PreferencesController', 
         ])
         ->assertUnprocessable()
         ->assertJsonValidationErrors(['sidebar', 'topbar', 'layout', 'density', 'radius', 'width', 'fontScale', 'font', 'color', 'gray']);
+});
+
+it('omits saveUrl on unauthenticated pages and resolves domain-scoped routes on multi-domain panels', function (): void {
+    $guestPanel = Panel::make()
+        ->id('guest-save-url')
+        ->path('guest-save-url')
+        ->authMiddleware([Authenticate::class])
+        ->plugin(FilamentTweakPlugin::make()->persistInDatabase());
+
+    registerPanelWithRoutes($guestPanel);
+
+    $guestDrawerHtml = FilamentView::renderHook(PanelsRenderHook::BODY_END)->toHtml();
+
+    expect($guestDrawerHtml)->toContain('saveUrl: null');
+
+    $user = createTestUser();
+    $this->actingAs($user);
+
+    $multiDomainPanel = Panel::make()
+        ->id('multi-domain-panel')
+        ->path('multi-domain-panel')
+        ->domains(['app.example.com', 'admin.example.com'])
+        ->authMiddleware([Authenticate::class])
+        ->plugin(FilamentTweakPlugin::make()->persistInDatabase());
+
+    registerPanelWithRoutes($multiDomainPanel);
+
+    $drawerHtml = FilamentView::renderHook(PanelsRenderHook::BODY_END)->toHtml();
+    $expectedUrl = route('filament.multi-domain-panel.app.example.com.filament-tweak.preferences.update');
+
+    expect($drawerHtml)->toContain((string) Js::from($expectedUrl));
 });

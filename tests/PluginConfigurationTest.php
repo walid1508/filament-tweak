@@ -659,3 +659,37 @@ it('includes the Vite CSP nonce on the head script tag when configured', functio
 
     expect($headHtml)->toContain('<script nonce="test-csp-nonce-123">');
 });
+
+it('detects forced dark mode across both newer isDarkModeForced and legacy hasDarkModeForced panel APIs', function (): void {
+    $plugin = FilamentTweakPlugin::make();
+    $method = new ReflectionMethod($plugin, 'isPanelDarkModeForced');
+
+    $newerForced = new class
+    {
+        public function isDarkModeForced(): bool
+        {
+            return true;
+        }
+    };
+
+    $legacyForced = new class
+    {
+        public function hasDarkModeForced(): bool
+        {
+            return true;
+        }
+    };
+
+    $legacyNotForced = new class
+    {
+        public function hasDarkModeForced(): bool
+        {
+            return false;
+        }
+    };
+
+    expect($method->invoke($plugin, $newerForced))->toBeTrue()
+        ->and($method->invoke($plugin, $legacyForced))->toBeTrue()
+        ->and($method->invoke($plugin, $legacyNotForced))->toBeFalse()
+        ->and($method->invoke($plugin, new stdClass))->toBeFalse();
+});

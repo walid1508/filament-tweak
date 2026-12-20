@@ -891,18 +891,48 @@ class FilamentTweakPlugin implements Plugin
                 ? view('filament-tweak::drawer', [
                     'storageKey' => $storageKey,
                     'config' => $this->getConfig(),
-                    'showTheme' => $this->showTheme && $panel->hasDarkMode() && (! $panel->isDarkModeForced()),
+                    'showTheme' => $this->showTheme && $panel->hasDarkMode() && (! $this->isPanelDarkModeForced($panel)),
                     'shortcut' => $this->sidebarShortcut,
                     'savedPrefs' => $this->getUserPreferences($panel),
-                    'saveUrl' => $this->persistInDatabase
-                        ? route("filament.{$panel->getId()}.filament-tweak.preferences.update")
-                        : null,
+                    'saveUrl' => $this->getSaveUrl($panel),
                 ])
                 : '',
         );
     }
 
     public function boot(Panel $panel): void {}
+
+    protected function getSaveUrl(Panel $panel): ?string
+    {
+        if (! $this->persistInDatabase) {
+            return null;
+        }
+
+        if (! $panel->auth()->check()) {
+            return null;
+        }
+
+        $routeName = $panel->generateRouteName('filament-tweak.preferences.update');
+
+        if (! Route::has($routeName)) {
+            return null;
+        }
+
+        return route($routeName);
+    }
+
+    protected function isPanelDarkModeForced(object $panel): bool
+    {
+        if (method_exists($panel, 'isDarkModeForced')) {
+            return (bool) $panel->isDarkModeForced();
+        }
+
+        if (method_exists($panel, 'hasDarkModeForced')) {
+            return (bool) $panel->hasDarkModeForced();
+        }
+
+        return false;
+    }
 
     protected function toggleFeature(TweakFeature $feature, bool $enabled): void
     {

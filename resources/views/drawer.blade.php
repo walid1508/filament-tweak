@@ -63,11 +63,16 @@
         _tooltipHandlers: null,
 
         init() {
+            let storedTheme = null;
+            try {
+                storedTheme = localStorage.getItem('theme');
+            } catch (e) {}
+
             if (this.dbPrefs) {
                 this.prefs = { ...this.prefs, ...this.dbPrefs };
-                this.theme = this.dbPrefs.theme || localStorage.getItem('theme') || 'system';
+                this.theme = this.dbPrefs.theme || storedTheme || 'system';
             } else {
-                this.theme = localStorage.getItem('theme') || 'system';
+                this.theme = storedTheme || 'system';
 
                 try {
                     const saved = localStorage.getItem(this.storageKey);
@@ -107,7 +112,7 @@
                     return;
                 }
 
-                const btn = event.target.closest('.fi-sidebar-item-btn');
+                const btn = event.target?.closest?.('.fi-sidebar-item-btn');
                 if (!btn) {
                     hide();
                     return;
@@ -443,7 +448,7 @@
             if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable || target?.closest?.('[contenteditable=&quot;true&quot;]')) {
                 return;
             }
-            if (($event.metaKey || $event.ctrlKey) && $event.key.toLowerCase() === @js($sidebarShortcut) && window.innerWidth >= 1024) {
+            if (($event.metaKey || $event.ctrlKey) && $event.key?.toLowerCase() === @js($sidebarShortcut) && window.innerWidth >= 1024) {
                 $event.preventDefault();
                 toggleSidebar();
             }
